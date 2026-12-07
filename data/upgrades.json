@@ -1,0 +1,432 @@
+{
+  "world": {
+    "width": 1600,
+    "height": 1190,
+    "nodeWidth": 200,
+    "nodeHeight": 138
+  },
+  "skills": [
+    {
+      "id": "runnerRoot",
+      "kind": "root",
+      "name": "Instinto de corredor",
+      "category": "ORIGEN",
+      "description": "Tu primera chispa. Desde aquí se ramifica todo el árbol.",
+      "x": 700,
+      "y": 30,
+      "requires": []
+    },
+    {
+      "id": "scoreCore",
+      "kind": "level",
+      "name": "Núcleo de puntos",
+      "category": "PUNTUACIÓN",
+      "description": "+75% puntos base por nivel.",
+      "baseCost": 35,
+      "growth": 1.42,
+      "maximum": 12,
+      "x": 50,
+      "y": 225,
+      "requires": [
+        {
+          "id": "runnerRoot",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "kind": "level",
+      "name": "Turbina de arranque",
+      "category": "MOVILIDAD",
+      "description": "+4% velocidad base por nivel.",
+      "baseCost": 80,
+      "growth": 1.55,
+      "maximum": 8,
+      "x": 400,
+      "y": 225,
+      "requires": [
+        {
+          "id": "runnerRoot",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "shieldModule",
+      "kind": "unlock",
+      "name": "Módulo de escudo",
+      "category": "SUPERVIVENCIA",
+      "description": "Empiezas cada carrera con un impacto protegido.",
+      "baseCost": 90,
+      "x": 750,
+      "y": 225,
+      "requires": [
+        {
+          "id": "runnerRoot",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "footwork",
+      "kind": "unlock",
+      "name": "Juego de pies",
+      "category": "SUPERVIVENCIA",
+      "description": "Reduce tu silueta de colisión para esquivar por poco.",
+      "baseCost": 120,
+      "x": 1100,
+      "y": 225,
+      "requires": [
+        {
+          "id": "runnerRoot",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "crystalYield",
+      "kind": "level",
+      "name": "Veta de cristal",
+      "category": "RECURSOS",
+      "description": "+15% cristales por obstáculo y disparo.",
+      "baseCost": 55,
+      "growth": 1.48,
+      "maximum": 8,
+      "x": 10,
+      "y": 435,
+      "requires": [
+        {
+          "id": "scoreCore",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "comboLens",
+      "kind": "unlock",
+      "name": "Lente de combo",
+      "category": "RACHA",
+      "description": "La racha dura más y aumenta la dificultad más despacio.",
+      "baseCost": 180,
+      "x": 240,
+      "y": 435,
+      "requires": [
+        {
+          "id": "scoreCore",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "jumpPower",
+      "kind": "level",
+      "name": "Muelles reforzados",
+      "category": "MOVILIDAD",
+      "description": "+5% fuerza de salto por nivel.",
+      "baseCost": 110,
+      "growth": 1.5,
+      "maximum": 6,
+      "x": 400,
+      "y": 435,
+      "requires": [
+        {
+          "id": "engine",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "radar",
+      "kind": "unlock",
+      "name": "Radar de obstáculos",
+      "category": "EXPLORACIÓN",
+      "description": "Marca los peligros cercanos antes de que lleguen.",
+      "baseCost": 170,
+      "x": 610,
+      "y": 435,
+      "requires": [
+        {
+          "id": "engine",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "shieldCells",
+      "kind": "level",
+      "name": "Celdas reforzadas",
+      "category": "SUPERVIVENCIA",
+      "description": "+1 escudo inicial por nivel.",
+      "baseCost": 145,
+      "growth": 1.7,
+      "maximum": 3,
+      "x": 770,
+      "y": 435,
+      "requires": [
+        {
+          "id": "shieldModule",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "doubleJump",
+      "kind": "unlock",
+      "name": "Botas de eco",
+      "category": "MOVILIDAD",
+      "description": "Desbloquea un segundo salto en el aire.",
+      "baseCost": 260,
+      "x": 990,
+      "y": 435,
+      "requires": [
+        {
+          "id": "shieldModule",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "ghostStep",
+      "kind": "level",
+      "name": "Paso fantasmal",
+      "category": "SUPERVIVENCIA",
+      "description": "Reduce un poco más tu zona de colisión por nivel.",
+      "baseCost": 155,
+      "growth": 1.55,
+      "maximum": 5,
+      "x": 1200,
+      "y": 435,
+      "requires": [
+        {
+          "id": "footwork",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "goldRadar",
+      "kind": "level",
+      "name": "Rastreador dorado",
+      "category": "RECURSOS",
+      "description": "+4% probabilidad de cactus dorado (x5).",
+      "baseCost": 70,
+      "growth": 1.5,
+      "maximum": 10,
+      "x": 10,
+      "y": 645,
+      "requires": [
+        {
+          "id": "crystalYield",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "magnet",
+      "kind": "level",
+      "name": "Imán de reliquias",
+      "category": "RECURSOS",
+      "description": "+10% cristales al esquivar o disparar por nivel.",
+      "baseCost": 95,
+      "growth": 1.5,
+      "maximum": 5,
+      "x": 230,
+      "y": 645,
+      "requires": [
+        {
+          "id": "crystalYield",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "airControl",
+      "kind": "unlock",
+      "name": "Control aéreo",
+      "category": "MOVILIDAD",
+      "description": "Permite agacharte mientras estás en el aire.",
+      "baseCost": 190,
+      "x": 400,
+      "y": 645,
+      "requires": [
+        {
+          "id": "jumpPower",
+          "level": 2
+        },
+        {
+          "id": "doubleJump",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "reflex",
+      "kind": "level",
+      "name": "Reflejos de acero",
+      "category": "SUPERVIVENCIA",
+      "description": "+0.15 s de invulnerabilidad tras gastar un escudo.",
+      "baseCost": 130,
+      "growth": 1.6,
+      "maximum": 4,
+      "x": 760,
+      "y": 645,
+      "requires": [
+        {
+          "id": "shieldModule",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "kind": "unlock",
+      "name": "Pistola de pulsos",
+      "category": "ARMAMENTO",
+      "description": "Pulsa F para disparar a los drones: cada impacto vale x5.",
+      "baseCost": 320,
+      "x": 990,
+      "y": 645,
+      "requires": [
+        {
+          "id": "shieldModule",
+          "unlocked": true
+        },
+        {
+          "id": "radar",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "shadowDash",
+      "kind": "unlock",
+      "name": "Deslizamiento seguro",
+      "category": "SUPERVIVENCIA",
+      "description": "Agacharte también reduce la velocidad de los obstáculos cercanos.",
+      "baseCost": 230,
+      "x": 1200,
+      "y": 645,
+      "requires": [
+        {
+          "id": "ghostStep",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "rapidFire",
+      "kind": "level",
+      "name": "Gatillo ligero",
+      "category": "ARMAMENTO",
+      "description": "Reduce el tiempo entre disparos por nivel.",
+      "baseCost": 150,
+      "growth": 1.55,
+      "maximum": 6,
+      "x": 650,
+      "y": 855,
+      "requires": [
+        {
+          "id": "pistol",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "longShot",
+      "kind": "level",
+      "name": "Mira telescópica",
+      "category": "ARMAMENTO",
+      "description": "+120 de velocidad del proyectil por nivel.",
+      "baseCost": 165,
+      "growth": 1.55,
+      "maximum": 5,
+      "x": 880,
+      "y": 855,
+      "requires": [
+        {
+          "id": "pistol",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "droneBounty",
+      "kind": "level",
+      "name": "Recompensa de drones",
+      "category": "ARMAMENTO",
+      "description": "+15% puntos al derribar drones por nivel.",
+      "baseCost": 190,
+      "growth": 1.6,
+      "maximum": 5,
+      "x": 1110,
+      "y": 855,
+      "requires": [
+        {
+          "id": "pistol",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "piercingRounds",
+      "kind": "unlock",
+      "name": "Munición perforante",
+      "category": "ARMAMENTO",
+      "description": "Los proyectiles pueden atravesar hasta tres drones.",
+      "baseCost": 280,
+      "x": 880,
+      "y": 1065,
+      "requires": [
+        {
+          "id": "pistol",
+          "unlocked": true
+        },
+        {
+          "id": "longShot",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "smartTarget",
+      "kind": "unlock",
+      "name": "Puntería automática",
+      "category": "ARMAMENTO",
+      "description": "La pistola dispara automáticamente a drones cercanos.",
+      "baseCost": 360,
+      "x": 1110,
+      "y": 1065,
+      "requires": [
+        {
+          "id": "pistol",
+          "unlocked": true
+        },
+        {
+          "id": "radar",
+          "unlocked": true
+        }
+      ]
+    },
+    {
+      "id": "blastRounds",
+      "kind": "unlock",
+      "name": "Munición explosiva",
+      "category": "ARMAMENTO",
+      "description": "Un impacto también alcanza drones cercanos.",
+      "baseCost": 520,
+      "x": 1370,
+      "y": 1065,
+      "requires": [
+        {
+          "id": "piercingRounds",
+          "unlocked": true
+        },
+        {
+          "id": "rapidFire",
+          "level": 3
+        }
+      ]
+    }
+  ]
+}

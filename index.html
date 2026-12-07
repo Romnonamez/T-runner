@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>Incremental T-Runner</title>
+  <link rel="stylesheet" href="styles/game.css">
+  <script type="module" src="scripts/app.js"></script>
+</head>
+
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Incremental T-Runner, inicio">
+        <span class="wordmark-mark">T</span>
+        <span>INCREMENTAL<br><strong>T-RUNNER</strong></span>
+      </a>
+      <div class="topbar-stats">
+        <div class="stat"><span>CRISTALES</span><strong id="bank-value">0</strong></div>
+        <div class="stat"><span>COUNTER BREAKS</span><strong id="break-value">0</strong></div>
+        <button id="pause-button" class="icon-button" type="button" aria-label="Pausar juego"
+          title="Pausa (Esc)">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="Zona de juego">
+      <canvas id="game-canvas" width="960" height="540"
+        aria-label="Dinosaurio corriendo. Pulsa espacio o haz clic para saltar y flecha abajo para agacharte."></canvas>
+      <div class="hud" aria-live="polite">
+        <div class="hud-score">
+          <span>VUELTA <b id="lap-value">01</b></span>
+          <strong id="score-value">000000</strong>
+        </div>
+        <div class="hud-right">
+          <span class="difficulty-pill" id="difficulty-value">DIFICULTAD ×1,0</span>
+          <span class="combo-pill" id="combo-value">RACHA 0</span>
+          <span class="shield-pill" id="shield-value">◆ 0</span>
+        </div>
+        <div class="mission-track" aria-label="Progreso de expedición">
+          <div class="mission-meta"><span>EXPEDICIÓN</span><span id="mission-time">00:00 / 03:00</span></div>
+          <div class="track"><span id="mission-fill"></span></div>
+        </div>
+      </div>
+
+      <section id="start-screen" class="screen start-screen">
+        <div class="screen-card intro-card">
+          <p class="eyebrow">PROTOCOLO DE EXTINCIÓN · 01</p>
+          <h1>Corre. <span>Rompe</span><br>el contador.</h1>
+          <p class="screen-copy">Esquiva cactus y drones, reúne cristales y explora un árbol de habilidades conectado.
+            La dificultad y la racha cambian cómo se comporta la carrera; cada caída reinicia el ritmo.</p>
+          <div class="control-hints">
+            <span><kbd>ESPACIO</kbd> / clic <small>SALTAR</small></span>
+            <span><kbd>↓</kbd> / <kbd>S</kbd> <small>AGACHARSE</small></span>
+            <span><kbd>F</kbd> <small>DISPARAR (AL DESBLOQUEAR)</small></span>
+            <span><kbd>ESC</kbd> <small>PAUSA</small></span>
+          </div>
+          <button id="start-button" class="primary-button" type="button">INICIAR CARRERA <span>→</span></button>
+          <p class="micro-copy">Meta: rompe el contador y completa una expedición de 3 minutos.</p>
+          <p id="game-error" class="game-error hidden" role="alert"></p>
+        </div>
+        <div class="side-note">N.º 006<br><span>NO TE DETENGAS</span></div>
+      </section>
+
+      <section id="shop-screen" class="screen hidden" aria-labelledby="shop-title">
+        <div class="screen-card shop-card">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">FIN DE CARRERA · MEJORA TU EQUIPO</p>
+              <h2 id="shop-title">Una caída no es el final.</h2>
+            </div>
+            <div class="wallet"><span>CRISTALES DISPONIBLES</span><strong id="shop-bank">0</strong></div>
+          </div>
+          <p id="shop-message" class="shop-message">Desbloquea el nodo inicial y abre camino hacia sus habilidades
+            conectadas.</p>
+          <div id="skill-tree-viewport" class="skill-tree-viewport" tabindex="0"
+            aria-label="Árbol de habilidades. Desplázate para explorar los nodos.">
+            <div id="skill-tree-world" class="skill-tree-world">
+              <svg id="skill-tree-lines" class="skill-tree-lines" aria-hidden="true"></svg>
+              <div id="skill-tree-nodes" class="skill-tree-nodes"></div>
+            </div>
+          </div>
+          <div class="shop-footer">
+            <span>Las habilidades desbloqueadas y sus niveles se guardan permanentemente.</span>
+            <button id="continue-button" class="primary-button" type="button">VOLVER A CORRER <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden" aria-labelledby="pause-title">
+        <div class="screen-card compact-card">
+          <p class="eyebrow">TIEMPO DETENIDO</p>
+          <h2 id="pause-title">Toma aire.</h2>
+          <p class="screen-copy">Tu expedición sigue exactamente donde la dejaste.</p>
+          <button id="resume-button" class="primary-button" type="button">SEGUIR CORRIENDO <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="screen hidden" aria-labelledby="ending-title">
+        <div class="screen-card compact-card ending-card">
+          <p class="eyebrow" id="ending-kicker">SEÑAL DE EXTRACCIÓN</p>
+          <h2 id="ending-title">Lo conseguiste.</h2>
+          <p id="ending-copy" class="screen-copy"></p>
+          <button id="ending-button" class="primary-button" type="button">SEGUIR EXPLORANDO <span>→</span></button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>UN EXPERIMENTO PARA CORRER SIN FIN</span>
+      <span>ESPACIO / CLIC PARA SALTAR <i>·</i> ↓ / S PARA AGACHARSE</span>
+    </footer>
+  </main>
+</body>
+
+</html>

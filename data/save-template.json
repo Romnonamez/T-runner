@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "crystals": 0,
+  "totalBreaks": 0,
+  "upgrades": {
+    "scoreCore": 0,
+    "engine": 0,
+    "crystalYield": 0,
+    "goldRadar": 0,
+    "shieldCells": 0,
+    "jumpPower": 0,
+    "ghostStep": 0,
+    "rapidFire": 0,
+    "longShot": 0,
+    "droneBounty": 0,
+    "magnet": 0,
+    "reflex": 0
+  },
+  "unlocked": [
+    "runnerRoot"
+  ]
+}

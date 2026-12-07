@@ -1,0 +1,50 @@
+{
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "groundY": 430
+  },
+  "run": {
+    "counterScore": 999999,
+    "expeditionSeconds": 180,
+    "basePointsPerObstacle": 12
+  },
+  "movement": {
+    "baseSpeed": 300,
+    "maximumSpeed": 950,
+    "gravity": 1900,
+    "jumpVelocity": 710,
+    "doubleJumpVelocity": 640
+  },
+  "difficulty": {
+    "timeRampSeconds": 120,
+    "maximumTimeMultiplier": 1.75,
+    "streakMultiplierPerObstacle": 0.045,
+    "stabilizedStreakMultiplierPerObstacle": 0.027,
+    "maximumStreakMultiplier": 1.45,
+    "stabilizedMaximumStreakMultiplier": 1.32
+  },
+  "obstacles": {
+    "initialSpawnDelay": 1,
+    "baseSpawnInterval": 1.48,
+    "minimumSpawnInterval": 0.72,
+    "spawnJitter": 0.32,
+    "baseDroneChance": 0.22,
+    "maximumDroneChance": 0.55
+  },
+  "weapon": {
+    "baseCooldown": 1.05,
+    "minimumCooldown": 0.38,
+    "automaticCooldown": 1.2,
+    "projectileSpeed": 600,
+    "projectileLifetime": 2.4,
+    "basePiercingHits": 1,
+    "upgradedPiercingHits": 3,
+    "blastRadius": 110
+  },
+  "player": {
+    "shieldInvulnerability": 1.15,
+    "reflexInvulnerabilityPerLevel": 0.15,
+    "airDuckEnabled": false
+  }
+}
